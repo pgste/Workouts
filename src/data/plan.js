@@ -1447,7 +1447,7 @@ const lowerDay = (o) => [
     ['ATG split squat', 'Hold support if needed — L first', '2 × 5 each', '90s'],
     ['Tempo RDL', 'Light, 4s eccentric — medicine, not training', '2 × 8', '90s'],
     ['Monkey-foot leg curl', 'RPE 7 cap', '2 × 8 each', '60s'],
-    ['Single-leg calf raise', 'L first — it fades around 5 for now. R only matches what L did', '2 × 10 each', '45s'],
+    ['Single-leg calf raise', 'L first — about 8 full raises, then switch to the lowering technique to finish the set. R only matches what L did', '2 × 10 each', '45s'],
   ] },
 ];
 
@@ -1549,7 +1549,7 @@ const PAUL_REBUILD_WEEKS = [
     sub: 'Find the loads', progression: 'RPE 6 — everything in the tank',
     purpose: 'First week of the new shape. The only job is to find starting loads that feel easy and log them — every track builds from these numbers.',
     meta: p1Meta('Find starting loads', 'Week 2'), rules: p1Rules(),
-    lower: { dl: 'Start 40–45 kg — the bar moves fast', dlCap: 'RPE 6 this week.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block, L leg, 4s down — clean or stop' },
+    lower: { dl: 'Start 40–45 kg — the bar moves fast', dlCap: 'RPE 6 this week.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block + two 5 kg plates, no hand support, L leg, 4s down — clean or stop' },
     upper: {
       dips: '3 × 4',
       bench: 'Start 40–50 kg — whatever feels like you could do 10. Log it', benchScheme: '3 × 6',
@@ -1557,6 +1557,7 @@ const PAUL_REBUILD_WEEKS = [
       chin: [['Chin-up negative', 'Jump or step up, 5s down', '3 × 2', '90s'], ['Band-assisted chin-up', 'Full range, chin over', '3 × 5', '90s']],
       press: 'Start 25 kg — the bar moves fast', rowScheme: '3 × 8',
     },
+    monNotes: ['Markers coming in (early Dec): step-down clean at one yoga block plus two 5 kg plates with no hand support; 8 single-leg calf raises on the left before switching to the lowering technique. Up from one block and about 5 raises on 24 Nov — the session starts from these.'],
     zone2: [20, 10],
     chin2: [['Band-assisted chin-up', 'Full range, smooth', '3 × 5', '90s']],
     satTitle: 'Hyrox functional — sled, carries + easy engine',
@@ -1568,7 +1569,7 @@ const PAUL_REBUILD_WEEKS = [
     sub: 'Add reps', progression: 'Reps before load',
     purpose: 'Same loads, more reps. Bench works toward 3 × 8, chin-up volume grows by a rep a set. Trap bar goes up 5 kg only if last week was crisp.',
     meta: p1Meta('Reps before load', 'Week 3'), rules: p1Rules(),
-    lower: { dl: '+5 kg if last week was crisp, else repeat', dlCap: 'RPE 6–7.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block, L leg, 4s down — clean or stop' },
+    lower: { dl: '+5 kg if last week was crisp, else repeat', dlCap: 'RPE 6–7.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block + two 5 kg plates, no hand support, L leg, 4s down — clean or stop' },
     upper: {
       dips: '3 × 5',
       bench: 'Same load as last week — more reps', benchScheme: '3 × 6–8',
@@ -1586,7 +1587,7 @@ const PAUL_REBUILD_WEEKS = [
     sub: 'Add load', progression: 'Small jumps where the reps are there',
     purpose: 'Christmas week. Loads move where the top reps were hit: bench +2.5 kg, trap bar +5 kg, push press +2.5 kg. Miss a day for family and nothing is lost — tell me and I reshuffle.',
     meta: p1Meta('Load where reps are there', 'Week 4'), rules: p1Rules(),
-    lower: { dl: '+5 kg if 3 × 5 was crisp', dlCap: 'RPE 7 cap.', squatStage: 'stage 1: Spanish squat', squat: [['Spanish squat hold', 'Longer hold, same depth', '3 × 40s', '60s']], stepDown: 'One yoga block, 4s down — add a light DB if clean. Two blocks waits' },
+    lower: { dl: '+5 kg if 3 × 5 was crisp', dlCap: 'RPE 7 cap.', squatStage: 'stage 1: Spanish squat', squat: [['Spanish squat hold', 'Longer hold, same depth', '3 × 40s', '60s']], stepDown: 'Block + two 5 kg plates, no hand support, 4s down — a little more height or a light DB if clean, never both' },
     upper: {
       dips: '3 × 6',
       bench: '+2.5 kg if you hit 3 × 8, back to 6s', benchScheme: '3 × 6–8',
