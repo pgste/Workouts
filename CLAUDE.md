@@ -9,7 +9,8 @@ the standing context any Claude session needs to continue the work.
 - **Paul** (the user) — recovering from knee surgery + hamstring rehab, twice
   restarted after illness and a fall. Currently (from 23 Nov 2026): Phase 0
   Covid return (two graded weeks, breathing is a gate) → Phase 1 Rebuild
-  (Mon 7 Dec, four weeks, RPE 6, zone 2 only) → Phase 2 Goal Build (Mon 4 Jan
+  (from Mon 7 Dec, RPE 6, zone 2 only; work took 14–22 Dec, restarted Wed
+  23 Dec at week-1 loads, runs to Sun 17 Jan 2027) → Phase 2 Goal Build (Mon 18 Jan
   2027, intervals + squat stages + return-to-run test). Hyrox Training is
   parked until the run gate passes and there is an event date. Goals
   (hybrid all-rounder; targets get raised when beaten, past bests are context
@@ -17,7 +18,7 @@ the standing context any Claude session needs to continue the work.
   Pamela (~mid-2027) then solo; bench 80 kg, 8–10 dips + bar chins then ring
   chins, trap bar 140 kg; knee-gated: back squat 100 kg, power clean, 45-min
   10k; bodyweight ~90 kg. Monthly erg test rotates 500/1k/2k/3k/6k; first
-  baselines in Rebuild week 4. Asthmatic — inhaler to hand. Weekly shape: Mon lower · Tue
+  baselines in the last Rebuild week (from 11 Jan). Asthmatic — inhaler to hand. Weekly shape: Mon lower · Tue
   upper · Wed zone 2 · Thu movement · Fri rest · Sat functional + engine ·
   Sun long easy. Markers logged every 4 weeks. Hard rules:
   hamstring capped at RPE 7; the recovering leg/knee "sets the dose" — one

@@ -10,7 +10,7 @@ export const AMBER = '#f5a524';
 
 export const ATHLETES = [
   { id: 'lewis', name: 'Lewis', sub: 'In-season · Gladiators Pro + Blues' },
-  { id: 'paul', name: 'Paul', sub: 'Covid return · Rebuild from 7 Dec' },
+  { id: 'paul', name: 'Paul', sub: 'Rebuild · back on it Wed 23 Dec' },
   { id: 'coach', name: 'Coach view', sub: 'Read any plan, no logging' },
 ];
 
@@ -1447,7 +1447,7 @@ const lowerDay = (o) => [
     ['ATG split squat', 'Hold support if needed — L first', '2 × 5 each', '90s'],
     ['Tempo RDL', 'Light, 4s eccentric — medicine, not training', '2 × 8', '90s'],
     ['Monkey-foot leg curl', 'RPE 7 cap', '2 × 8 each', '60s'],
-    ['Single-leg calf raise', 'L first — it fades around 5 for now. R only matches what L did', '2 × 10 each', '45s'],
+    ['Single-leg calf raise', 'L first — about 8 full raises, then switch to the lowering technique to finish the set. R only matches what L did', '2 × 10 each', '45s'],
   ] },
 ];
 
@@ -1542,6 +1542,7 @@ const p1Meta = (progression, next) => [
   { label: 'Effort', value: 'RPE 6 — moderate loads' },
   { label: 'Next', value: next },
 ];
+const p1Missed = (id, label) => ({ id, label, title: 'Missed — work', type: 'rest', summary: 'Work took the day. Nothing trained, nothing owed.', items: [['Back Insurance', '8 min', 'PM']] });
 const p1Rules = () => trackRules(['Intervals — Phase 2 brings them', 'Running — locked behind the test']);
 
 const PAUL_REBUILD_WEEKS = [
@@ -1549,7 +1550,7 @@ const PAUL_REBUILD_WEEKS = [
     sub: 'Find the loads', progression: 'RPE 6 — everything in the tank',
     purpose: 'First week of the new shape. The only job is to find starting loads that feel easy and log them — every track builds from these numbers.',
     meta: p1Meta('Find starting loads', 'Week 2'), rules: p1Rules(),
-    lower: { dl: 'Start 40–45 kg — the bar moves fast', dlCap: 'RPE 6 this week.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block, L leg, 4s down — clean or stop' },
+    lower: { dl: 'Start 40–45 kg — the bar moves fast', dlCap: 'RPE 6 this week.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block + two 5 kg plates, no hand support, L leg, 4s down — clean or stop' },
     upper: {
       dips: '3 × 4',
       bench: 'Start 40–50 kg — whatever feels like you could do 10. Log it', benchScheme: '3 × 6',
@@ -1557,6 +1558,7 @@ const PAUL_REBUILD_WEEKS = [
       chin: [['Chin-up negative', 'Jump or step up, 5s down', '3 × 2', '90s'], ['Band-assisted chin-up', 'Full range, chin over', '3 × 5', '90s']],
       press: 'Start 25 kg — the bar moves fast', rowScheme: '3 × 8',
     },
+    monNotes: ['Markers coming in (early Dec): step-down clean at one yoga block plus two 5 kg plates with no hand support; 8 single-leg calf raises on the left before switching to the lowering technique. Up from one block and about 5 raises on 24 Nov — the session starts from these.'],
     zone2: [20, 10],
     chin2: [['Band-assisted chin-up', 'Full range, smooth', '3 × 5', '90s']],
     satTitle: 'Hyrox functional — sled, carries + easy engine',
@@ -1564,11 +1566,45 @@ const PAUL_REBUILD_WEEKS = [
     satNotes: ['First sled since October — lighter than the old 50 kg, smooth pushes. The knee decides.'],
     long: [20, 20],
   }),
-  trackWeek('p1w', 2, ['Mon 14 Dec', 'Tue 15 Dec', 'Wed 16 Dec', 'Thu 17 Dec', 'Fri 18 Dec', 'Sat 19 Dec', 'Sun 20 Dec'], {
+  // Work took the week of 14 Dec and the first two days of the next: nothing
+  // was trained from Mon 14 to Tue 22 Dec. The planned sessions come out; the
+  // restart on Wed 23 Dec repeats the week-1 loads, then the block carries on
+  // two weeks later than first written.
+  {
+    id: 'p1w2', title: 'Week 2 — Missed', subtitle: 'Mon 14 Dec – Sun 20 Dec · work took the week',
+    purpose: 'Nothing trained — work. Nine days off costs very little: the restart repeats week 1 and the block picks up from there.',
+    meta: p1Meta('None — week missed', 'Restart — Wed 23 Dec'), rules: p1Rules(),
+    days: [['mon', 'Mon 14 Dec'], ['tue', 'Tue 15 Dec'], ['wed', 'Wed 16 Dec'], ['thu', 'Thu 17 Dec'], ['fri', 'Fri 18 Dec'], ['sat', 'Sat 19 Dec'], ['sun', 'Sun 20 Dec']]
+      .map(([d, label]) => p1Missed('p1w2_' + d, label)),
+  },
+  {
+    id: 'p1w3', title: 'Week 3 — Back on it', subtitle: 'Mon 21 Dec – Sun 27 Dec · restart Wed, week-1 loads',
+    purpose: 'Restart after nine days off. Lower and upper go in before Christmas at the same loads as the week of 7 Dec — they should feel easy. Christmas Day off, then the sled and a long easy day close the week.',
+    meta: p1Meta('Repeat week-1 loads', 'Week 4'), rules: p1Rules(),
+    days: [
+      p1Missed('p1w3_mon', 'Mon 21 Dec'),
+      p1Missed('p1w3_tue', 'Tue 22 Dec'),
+      rbDay('p1w3_wed', 'Wed 23 Dec', 'Lower — trap bar + single-leg rebuild', lowerDay({
+        dl: 'Same load as the week of 7 Dec — the bar moves fast', dlCap: 'RPE 6 — first day back.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT,
+        stepDown: 'One yoga block + two 5 kg plates, no hand support, L leg, 4s down — clean or stop',
+      }), { summary: 'First session back after nine days. Same loads as the week of 7 Dec — nothing new today.', notes: [RB_LEG_DOSE, RB_HAM_CAP] }),
+      rbDay('p1w3_thu', 'Thu 24 Dec', 'Upper strength — bench + chin-ups', upperDay({
+        dips: '3 × 4',
+        bench: 'Same load as the week of 7 Dec', benchScheme: '3 × 6',
+        chinSummary: 'Slow negatives and band volume build the pull before the full reps come.',
+        chin: [['Chin-up negative', 'Jump or step up, 5s down', '3 × 2', '90s'], ['Band-assisted chin-up', 'Full range, chin over', '3 × 5', '90s']],
+        press: 'Same load as the week of 7 Dec — crisp', rowScheme: '3 × 8',
+      }), { summary: 'Christmas Eve. Same loads as the week of 7 Dec — in, done, out.' }),
+      { id: 'p1w3_fri', label: 'Fri 25 Dec', title: 'Christmas Day — off', type: 'rest', summary: 'Nothing today. Enjoy it.', items: [['Back Insurance', '8 min', 'PM — only if you fancy it']] },
+      rbDay('p1w3_sat', 'Sat 26 Dec', 'Hyrox functional — sled, carries + easy engine', functionalDay({ sled: 4, farmer: 3, engine: P1_ENGINE(10) }), { notes: ['Same sled load as Sat 12 Dec, smooth pushes. The knee decides.'] }),
+      rbDay('p1w3_sun', 'Sun 27 Dec', 'Long easy cardio + locomotion', longDay(20, 20)),
+    ],
+  },
+  trackWeek('p1w', 4, ['Mon 28 Dec', 'Tue 29 Dec', 'Wed 30 Dec', 'Thu 31 Dec', 'Fri 1 Jan 2027', 'Sat 2 Jan 2027', 'Sun 3 Jan 2027'], {
     sub: 'Add reps', progression: 'Reps before load',
-    purpose: 'Same loads, more reps. Bench works toward 3 × 8, chin-up volume grows by a rep a set. Trap bar goes up 5 kg only if last week was crisp.',
-    meta: p1Meta('Reps before load', 'Week 3'), rules: p1Rules(),
-    lower: { dl: '+5 kg if last week was crisp, else repeat', dlCap: 'RPE 6–7.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block, L leg, 4s down — clean or stop' },
+    purpose: 'Same loads as the restart, more reps. Bench works toward 3 × 8, chin-up volume grows by a rep a set. Trap bar goes up 5 kg only if last week was crisp.',
+    meta: p1Meta('Reps before load', 'Week 5'), rules: p1Rules(),
+    lower: { dl: '+5 kg if last week was crisp, else repeat', dlCap: 'RPE 6–7.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT, stepDown: 'One yoga block + two 5 kg plates, no hand support, L leg, 4s down — clean or stop' },
     upper: {
       dips: '3 × 5',
       bench: 'Same load as last week — more reps', benchScheme: '3 × 6–8',
@@ -1582,11 +1618,11 @@ const PAUL_REBUILD_WEEKS = [
     functional: { sled: 5, farmer: 4, engine: P1_ENGINE(10) },
     long: [20, 25],
   }),
-  trackWeek('p1w', 3, ['Mon 21 Dec', 'Tue 22 Dec', 'Wed 23 Dec', 'Thu 24 Dec', 'Fri 25 Dec', 'Sat 26 Dec', 'Sun 27 Dec'], {
+  trackWeek('p1w', 5, ['Mon 4 Jan 2027', 'Tue 5 Jan 2027', 'Wed 6 Jan 2027', 'Thu 7 Jan 2027', 'Fri 8 Jan 2027', 'Sat 9 Jan 2027', 'Sun 10 Jan 2027'], {
     sub: 'Add load', progression: 'Small jumps where the reps are there',
-    purpose: 'Christmas week. Loads move where the top reps were hit: bench +2.5 kg, trap bar +5 kg, push press +2.5 kg. Miss a day for family and nothing is lost — tell me and I reshuffle.',
-    meta: p1Meta('Load where reps are there', 'Week 4'), rules: p1Rules(),
-    lower: { dl: '+5 kg if 3 × 5 was crisp', dlCap: 'RPE 7 cap.', squatStage: 'stage 1: Spanish squat', squat: [['Spanish squat hold', 'Longer hold, same depth', '3 × 40s', '60s']], stepDown: 'One yoga block, 4s down — add a light DB if clean. Two blocks waits' },
+    purpose: 'Loads move where the top reps were hit: bench +2.5 kg, trap bar +5 kg, push press +2.5 kg.',
+    meta: p1Meta('Load where reps are there', 'Week 6'), rules: p1Rules(),
+    lower: { dl: '+5 kg if 3 × 5 was crisp', dlCap: 'RPE 7 cap.', squatStage: 'stage 1: Spanish squat', squat: [['Spanish squat hold', 'Longer hold, same depth', '3 × 40s', '60s']], stepDown: 'Block + two 5 kg plates, no hand support, 4s down — a little more height or a light DB if clean, never both' },
     upper: {
       dips: '3 × 6',
       bench: '+2.5 kg if you hit 3 × 8, back to 6s', benchScheme: '3 × 6–8',
@@ -1600,10 +1636,10 @@ const PAUL_REBUILD_WEEKS = [
     functional: { sled: 6, farmer: 4, engine: P1_ENGINE(15) },
     long: [25, 25],
   }),
-  trackWeek('p1w', 4, ['Mon 28 Dec', 'Tue 29 Dec', 'Wed 30 Dec', 'Thu 31 Dec', 'Fri 1 Jan 2027', 'Sat 2 Jan 2027', 'Sun 3 Jan 2027'], {
-    sub: 'Consolidate + markers', progression: 'Own week 3, log the markers',
-    purpose: 'No new load. Repeat week 3 cleanly and log the first set of markers — these are the baseline every goal is measured from.',
-    meta: p1Meta('Hold + log markers', 'Goal Build — Mon 4 Jan'), rules: p1Rules(),
+  trackWeek('p1w', 6, ['Mon 11 Jan 2027', 'Tue 12 Jan 2027', 'Wed 13 Jan 2027', 'Thu 14 Jan 2027', 'Fri 15 Jan 2027', 'Sat 16 Jan 2027', 'Sun 17 Jan 2027'], {
+    sub: 'Consolidate + markers', progression: 'Own week 5, log the markers',
+    purpose: 'No new load. Repeat week 5 cleanly and log the first set of markers — these are the baseline every goal is measured from.',
+    meta: p1Meta('Hold + log markers', 'Goal Build — Mon 18 Jan'), rules: p1Rules(),
     lower: { dl: 'Same as last week — own it', dlCap: 'RPE 7 cap.', squatStage: 'stage 1: Spanish squat', squat: [['Spanish squat hold', 'Longer hold, same depth', '3 × 40s', '60s']], stepDown: 'MARKER — highest step where the lowering is clean' },
     monNotes: [TRACK_MARKERS],
     upper: {
@@ -1638,7 +1674,7 @@ const P2_GOBLET = [['Goblet box squat', 'Sit back to a high box, stand tall — 
 const P2_FRONT = [['Front squat to box', 'Empty bar first. Only if the goblet box squat left no swelling', '3 × 5', '2min'], ['Spanish squat hold', '', '2 × 40s', '60s']];
 
 const PAUL_GOAL_WEEKS = [
-  trackWeek('p2w', 1, ['Mon 4 Jan 2027', 'Tue 5 Jan 2027', 'Wed 6 Jan 2027', 'Thu 7 Jan 2027', 'Fri 8 Jan 2027', 'Sat 9 Jan 2027', 'Sun 10 Jan 2027'], {
+  trackWeek('p2w', 1, ['Mon 18 Jan 2027', 'Tue 19 Jan 2027', 'Wed 20 Jan 2027', 'Thu 21 Jan 2027', 'Fri 22 Jan 2027', 'Sat 23 Jan 2027', 'Sun 24 Jan 2027'], {
     sub: 'Intervals arrive', progression: 'New stressor: row intervals',
     purpose: 'The one new thing this week is Saturday’s row intervals. Lifts carry on by double progression; the squat track moves to the goblet box squat if the knee has been quiet.',
     meta: p2Meta('Intervals in', 'Goblet box squat', 'Week 2'), rules: p2Rules(),
@@ -1658,7 +1694,7 @@ const PAUL_GOAL_WEEKS = [
     satNotes: ['Sled volume drops to make room for the intervals. Short slide on the row — stop before the shins go vertical.'],
     long: [25, 30],
   }),
-  trackWeek('p2w', 2, ['Mon 11 Jan 2027', 'Tue 12 Jan 2027', 'Wed 13 Jan 2027', 'Thu 14 Jan 2027', 'Fri 15 Jan 2027', 'Sat 16 Jan 2027', 'Sun 17 Jan 2027'], {
+  trackWeek('p2w', 2, ['Mon 25 Jan 2027', 'Tue 26 Jan 2027', 'Wed 27 Jan 2027', 'Thu 28 Jan 2027', 'Fri 29 Jan 2027', 'Sat 30 Jan 2027', 'Sun 31 Jan 2027'], {
     sub: 'Build', progression: 'Ski intervals, chin-up total up',
     purpose: 'Intervals move to the ski erg. Chin-up total climbs to 15. Everything else progresses only where the reps were hit.',
     meta: p2Meta('Volume up', 'Goblet box squat', 'Week 3'), rules: p2Rules(),
@@ -1676,7 +1712,7 @@ const PAUL_GOAL_WEEKS = [
     functional: { sled: 4, farmer: 3, engine: P2_INTERVALS('Ski erg intervals', 4) },
     long: [30, 30],
   }),
-  trackWeek('p2w', 3, ['Mon 18 Jan 2027', 'Tue 19 Jan 2027', 'Wed 20 Jan 2027', 'Thu 21 Jan 2027', 'Fri 22 Jan 2027', 'Sat 23 Jan 2027', 'Sun 24 Jan 2027'], {
+  trackWeek('p2w', 3, ['Mon 1 Feb 2027', 'Tue 2 Feb 2027', 'Wed 3 Feb 2027', 'Thu 4 Feb 2027', 'Fri 5 Feb 2027', 'Sat 6 Feb 2027', 'Sun 7 Feb 2027'], {
     sub: 'Squat moves up', progression: 'New stressor: front squat to box',
     purpose: 'The one new thing is the front squat to a box — and only if two weeks of goblet box squats left the knee quiet. If not, stay on the goblet and nothing is lost.',
     meta: p2Meta('Squat stage 3', 'Front squat to box', 'Week 4'), rules: p2Rules(),
@@ -1695,9 +1731,9 @@ const PAUL_GOAL_WEEKS = [
     functional: { sled: 4, farmer: 3, engine: P2_INTERVALS('Row intervals', 5) },
     long: [30, 30],
   }),
-  trackWeek('p2w', 4, ['Mon 25 Jan 2027', 'Tue 26 Jan 2027', 'Wed 27 Jan 2027', 'Thu 28 Jan 2027', 'Fri 29 Jan 2027', 'Sat 30 Jan 2027', 'Sun 31 Jan 2027'], {
+  trackWeek('p2w', 4, ['Mon 8 Feb 2027', 'Tue 9 Feb 2027', 'Wed 10 Feb 2027', 'Thu 11 Feb 2027', 'Fri 12 Feb 2027', 'Sat 13 Feb 2027', 'Sun 14 Feb 2027'], {
     sub: 'Markers + run test', progression: 'Hold loads, log markers, test the knee for running',
-    purpose: 'No new load. Second set of markers against the 3 Jan baseline, and the return-to-run test. Pass it and the walk-run progression gets written into the next block.',
+    purpose: 'No new load. Second set of markers against the 17 Jan baseline, and the return-to-run test. Pass it and the walk-run progression gets written into the next block.',
     meta: p2Meta('Hold + markers', 'Front squat to box', 'Next block — written from the markers'), rules: p2Rules(),
     lower: { dl: 'Same as last week — own it', dlCap: 'RPE 7–8 cap.', squatStage: 'stage 3: front squat to box', squat: P2_FRONT, stepDown: 'MARKER — highest step where the lowering is clean' },
     monNotes: [TRACK_MARKERS, RUN_GATE],
@@ -1708,7 +1744,7 @@ const PAUL_GOAL_WEEKS = [
       chin: [['Chin-up', 'MARKER — one fresh set, one rep in reserve', '1 × 1–8', '3min']],
       press: 'Same load — crisp', rowScheme: '3 × 10',
     },
-    zone2: [20, 10, 'MARKER — same zone 2 HR as 30 Dec for 20 min, log average pace + HR',
+    zone2: [20, 10, 'MARKER — same zone 2 HR as 13 Jan for 20 min, log average pace + HR',
       ergTest('Ski erg — 500m test', 'Erg test — ski 500m', 'Short and sharp. Row-based guess is 1:49; the 3-month target is 1:43.')],
     wedNotes: [TRACK_MARKERS],
     chin2: [['Band-assisted chin-up', 'Full range', '2 × 8', '90s']],
@@ -2021,7 +2057,7 @@ const HYROX_WEEKS = [
 ];
 
 const PAUL_PLAN = {
-  countdown: 'Covid return to Sun 6 Dec → Rebuild from Mon 7 Dec → Goal Build from Mon 4 Jan · breathing + knee gate on next-morning response',
+  countdown: 'Rebuild — restart Wed 23 Dec after a work week off → markers + 2k baseline week of 11 Jan → Goal Build from Mon 18 Jan · breathing + knee gate on next-morning response',
   gateHeading: 'Gate — next-morning response (hamstring or knee)',
   daily: PAUL_DAILY,
   readiness: ['Next-AM soreness 1–10', 'Hamstring', 'Knee', 'Swelling', 'Breathing', 'Resting HR / HRV', 'Sleep (h)', 'Bodyweight', 'Notes'],
@@ -2042,12 +2078,12 @@ const PAUL_PLAN = {
       weeks: PAUL_REBOOT_WEEKS,
     },
     {
-      id: 'rebuild', tag: 'Rebuild', title: 'Rebuild — Phase 1', dates: 'Mon 7 Dec – Sun 3 Jan 2027',
-      purpose: 'The long-term tracks start here — a hybrid all-rounder, ready for anything with something in the tank: ' + PAUL_GOALS + '. Past bests are context, not targets: every track starts from today’s ability, and a target gets raised when it is beaten. Four weeks at RPE 6 — the Reboot’s movement and calisthenics work plus bench, dip, chin-up, trap bar and squat tracks at moderate loads, zone 2 row and ski only. Week 4 logs the markers and the first erg baselines, including the 2k.',
+      id: 'rebuild', tag: 'Rebuild', title: 'Rebuild — Phase 1', dates: 'Mon 7 Dec – Sun 17 Jan 2027 · a work week missed',
+      purpose: 'The long-term tracks start here — a hybrid all-rounder, ready for anything with something in the tank: ' + PAUL_GOALS + '. Past bests are context, not targets: every track starts from today’s ability, and a target gets raised when it is beaten. Planned as four weeks at RPE 6; work took 14–22 Dec, so it restarts on Wed 23 Dec at the week-1 loads and runs to Sun 17 Jan — the Reboot’s movement and calisthenics work plus bench, dip, chin-up, trap bar and squat tracks at moderate loads, zone 2 row and ski only. The last week (from Mon 11 Jan) logs the markers and the first erg baselines, including the 2k.',
       weeks: PAUL_REBUILD_WEEKS,
     },
     {
-      id: 'goal', tag: 'Build', title: 'Goal Build — Phase 2', dates: 'Mon 4 Jan – Sun 31 Jan 2027',
+      id: 'goal', tag: 'Build', title: 'Goal Build — Phase 2', dates: 'Mon 18 Jan – Sun 14 Feb 2027',
       purpose: 'Main focus: the engine under the 2k. Progressive overload continues on every other track (' + PAUL_GOALS + '). Intensity builds, it does not jump: zone 2 base → 4–6 × 4 min threshold (this block) → 8 × 1 min VO2 → the all-out 10 × 20s sprint sets, each stage earned when the last feels controlled. The squat climbs its stages when the knee allows; light hang power cleans wait for month 3–4. Week 4 is the easier week: erg tests, markers and the return-to-run test. ' + RUN_GATE,
       weeks: PAUL_GOAL_WEEKS,
     },
