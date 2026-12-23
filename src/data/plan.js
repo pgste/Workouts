@@ -10,7 +10,7 @@ export const AMBER = '#f5a524';
 
 export const ATHLETES = [
   { id: 'lewis', name: 'Lewis', sub: 'In-season · Gladiators Pro + Blues' },
-  { id: 'paul', name: 'Paul', sub: 'Rebuild · back on it Wed 23 Dec' },
+  { id: 'paul', name: 'Paul', sub: 'Rebuild · back on it Thu 24 Dec' },
   { id: 'coach', name: 'Coach view', sub: 'Read any plan, no logging' },
 ];
 
@@ -1542,7 +1542,7 @@ const p1Meta = (progression, next) => [
   { label: 'Effort', value: 'RPE 6 — moderate loads' },
   { label: 'Next', value: next },
 ];
-const p1Missed = (id, label) => ({ id, label, title: 'Missed — work', type: 'rest', summary: 'Work took the day. Nothing trained, nothing owed.', items: [['Back Insurance', '8 min', 'PM']] });
+const p1Missed = (id, label) => ({ id, label, title: 'Missed', type: 'rest', summary: 'Nothing trained, nothing owed.', items: [['Back Insurance', '8 min', 'PM']] });
 const p1Rules = () => trackRules(['Intervals — Phase 2 brings them', 'Running — locked behind the test']);
 
 const PAUL_REBUILD_WEEKS = [
@@ -1568,36 +1568,36 @@ const PAUL_REBUILD_WEEKS = [
   }),
   // Work took the week of 14 Dec and the first two days of the next: nothing
   // was trained from Mon 14 to Tue 22 Dec. The planned sessions come out; the
-  // restart on Wed 23 Dec repeats the week-1 loads, then the block carries on
+  // restart on Thu 24 Dec repeats the week-1 loads, then the block carries on
   // two weeks later than first written.
   {
     id: 'p1w2', title: 'Week 2 — Missed', subtitle: 'Mon 14 Dec – Sun 20 Dec · work took the week',
     purpose: 'Nothing trained — work. Nine days off costs very little: the restart repeats week 1 and the block picks up from there.',
-    meta: p1Meta('None — week missed', 'Restart — Wed 23 Dec'), rules: p1Rules(),
+    meta: p1Meta('None — week missed', 'Restart — Thu 24 Dec'), rules: p1Rules(),
     days: [['mon', 'Mon 14 Dec'], ['tue', 'Tue 15 Dec'], ['wed', 'Wed 16 Dec'], ['thu', 'Thu 17 Dec'], ['fri', 'Fri 18 Dec'], ['sat', 'Sat 19 Dec'], ['sun', 'Sun 20 Dec']]
       .map(([d, label]) => p1Missed('p1w2_' + d, label)),
   },
   {
-    id: 'p1w3', title: 'Week 3 — Back on it', subtitle: 'Mon 21 Dec – Sun 27 Dec · restart Wed, week-1 loads',
-    purpose: 'Restart after nine days off. Lower and upper go in before Christmas at the same loads as the week of 7 Dec — they should feel easy. Christmas Day off, then the sled and a long easy day close the week.',
+    id: 'p1w3', title: 'Week 3 — Back on it', subtitle: 'Mon 21 Dec – Sun 27 Dec · restart Thu, week-1 loads',
+    purpose: 'Restart after ten days off. Wednesday was missed too, so the lower session moves to Christmas Eve at the same loads as the week of 7 Dec. Christmas Day off, the sled on Boxing Day, and the upper session takes Sunday in place of the long easy day.',
     meta: p1Meta('Repeat week-1 loads', 'Week 4'), rules: p1Rules(),
     days: [
       p1Missed('p1w3_mon', 'Mon 21 Dec'),
       p1Missed('p1w3_tue', 'Tue 22 Dec'),
-      rbDay('p1w3_wed', 'Wed 23 Dec', 'Lower — trap bar + single-leg rebuild', lowerDay({
+      p1Missed('p1w3_wed', 'Wed 23 Dec'),
+      rbDay('p1w3_thu', 'Thu 24 Dec', 'Lower — trap bar + single-leg rebuild', lowerDay({
         dl: 'Same load as the week of 7 Dec — the bar moves fast', dlCap: 'RPE 6 — first day back.', squatStage: 'stage 1: Spanish squat', squat: P1_SQUAT,
         stepDown: 'One yoga block + two 5 kg plates, no hand support, L leg, 4s down — clean or stop',
-      }), { summary: 'First session back after nine days. Same loads as the week of 7 Dec — nothing new today.', notes: [RB_LEG_DOSE, RB_HAM_CAP] }),
-      rbDay('p1w3_thu', 'Thu 24 Dec', 'Upper strength — bench + chin-ups', upperDay({
+      }), { summary: 'Christmas Eve, first session back after ten days. Same loads as the week of 7 Dec — nothing new today.', notes: [RB_LEG_DOSE, RB_HAM_CAP] }),
+      { id: 'p1w3_fri', label: 'Fri 25 Dec', title: 'Christmas Day — off', type: 'rest', summary: 'Nothing today. Enjoy it.', items: [['Back Insurance', '8 min', 'PM — only if you fancy it']] },
+      rbDay('p1w3_sat', 'Sat 26 Dec', 'Hyrox functional — sled, carries + easy engine', functionalDay({ sled: 4, farmer: 3, engine: P1_ENGINE(10) }), { notes: ['Same sled load as Sat 12 Dec, smooth pushes. The knee decides.'] }),
+      rbDay('p1w3_sun', 'Sun 27 Dec', 'Upper strength — bench + chin-ups', upperDay({
         dips: '3 × 4',
         bench: 'Same load as the week of 7 Dec', benchScheme: '3 × 6',
         chinSummary: 'Slow negatives and band volume build the pull before the full reps come.',
         chin: [['Chin-up negative', 'Jump or step up, 5s down', '3 × 2', '90s'], ['Band-assisted chin-up', 'Full range, chin over', '3 × 5', '90s']],
         press: 'Same load as the week of 7 Dec — crisp', rowScheme: '3 × 8',
-      }), { summary: 'Christmas Eve. Same loads as the week of 7 Dec — in, done, out.' }),
-      { id: 'p1w3_fri', label: 'Fri 25 Dec', title: 'Christmas Day — off', type: 'rest', summary: 'Nothing today. Enjoy it.', items: [['Back Insurance', '8 min', 'PM — only if you fancy it']] },
-      rbDay('p1w3_sat', 'Sat 26 Dec', 'Hyrox functional — sled, carries + easy engine', functionalDay({ sled: 4, farmer: 3, engine: P1_ENGINE(10) }), { notes: ['Same sled load as Sat 12 Dec, smooth pushes. The knee decides.'] }),
-      rbDay('p1w3_sun', 'Sun 27 Dec', 'Long easy cardio + locomotion', longDay(20, 20)),
+      }), { summary: 'Moved from Thursday. Same loads as the week of 7 Dec. Legs get the day off before Monday.' }),
     ],
   },
   trackWeek('p1w', 4, ['Mon 28 Dec', 'Tue 29 Dec', 'Wed 30 Dec', 'Thu 31 Dec', 'Fri 1 Jan 2027', 'Sat 2 Jan 2027', 'Sun 3 Jan 2027'], {
@@ -2057,7 +2057,7 @@ const HYROX_WEEKS = [
 ];
 
 const PAUL_PLAN = {
-  countdown: 'Rebuild — restart Wed 23 Dec after a work week off → markers + 2k baseline week of 11 Jan → Goal Build from Mon 18 Jan · breathing + knee gate on next-morning response',
+  countdown: 'Rebuild — restart Thu 24 Dec after a work week off → markers + 2k baseline week of 11 Jan → Goal Build from Mon 18 Jan · breathing + knee gate on next-morning response',
   gateHeading: 'Gate — next-morning response (hamstring or knee)',
   daily: PAUL_DAILY,
   readiness: ['Next-AM soreness 1–10', 'Hamstring', 'Knee', 'Swelling', 'Breathing', 'Resting HR / HRV', 'Sleep (h)', 'Bodyweight', 'Notes'],
@@ -2079,7 +2079,7 @@ const PAUL_PLAN = {
     },
     {
       id: 'rebuild', tag: 'Rebuild', title: 'Rebuild — Phase 1', dates: 'Mon 7 Dec – Sun 17 Jan 2027 · a work week missed',
-      purpose: 'The long-term tracks start here — a hybrid all-rounder, ready for anything with something in the tank: ' + PAUL_GOALS + '. Past bests are context, not targets: every track starts from today’s ability, and a target gets raised when it is beaten. Planned as four weeks at RPE 6; work took 14–22 Dec, so it restarts on Wed 23 Dec at the week-1 loads and runs to Sun 17 Jan — the Reboot’s movement and calisthenics work plus bench, dip, chin-up, trap bar and squat tracks at moderate loads, zone 2 row and ski only. The last week (from Mon 11 Jan) logs the markers and the first erg baselines, including the 2k.',
+      purpose: 'The long-term tracks start here — a hybrid all-rounder, ready for anything with something in the tank: ' + PAUL_GOALS + '. Past bests are context, not targets: every track starts from today’s ability, and a target gets raised when it is beaten. Planned as four weeks at RPE 6; work took 14–22 Dec, so it restarts on Thu 24 Dec at the week-1 loads and runs to Sun 17 Jan — the Reboot’s movement and calisthenics work plus bench, dip, chin-up, trap bar and squat tracks at moderate loads, zone 2 row and ski only. The last week (from Mon 11 Jan) logs the markers and the first erg baselines, including the 2k.',
       weeks: PAUL_REBUILD_WEEKS,
     },
     {

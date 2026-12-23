@@ -9,8 +9,8 @@ the standing context any Claude session needs to continue the work.
 - **Paul** (the user) — recovering from knee surgery + hamstring rehab, twice
   restarted after illness and a fall. Currently (from 23 Nov 2026): Phase 0
   Covid return (two graded weeks, breathing is a gate) → Phase 1 Rebuild
-  (from Mon 7 Dec, RPE 6, zone 2 only; work took 14–22 Dec, restarted Wed
-  23 Dec at week-1 loads, runs to Sun 17 Jan 2027) → Phase 2 Goal Build (Mon 18 Jan
+  (from Mon 7 Dec, RPE 6, zone 2 only; work took 14–23 Dec, restarted Thu
+  24 Dec at week-1 loads, runs to Sun 17 Jan 2027) → Phase 2 Goal Build (Mon 18 Jan
   2027, intervals + squat stages + return-to-run test). Hyrox Training is
   parked until the run gate passes and there is an event date. Goals
   (hybrid all-rounder; targets get raised when beaten, past bests are context
